@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+runs/
+data/
+samples/
+output/
+models/
+*.pt
+assets/

@@ -1,0 +1,44 @@
+# Cấu hình ADAS. Các tỉ lệ (ratio) tính theo chiều rộng/cao khung hình, 0..1.
+
+video:
+  width: 1280              # khung hình được thu về chiều rộng này trước khi xử lý
+
+camera:
+  hfov_deg: 70             # góc nhìn ngang của dashcam; sai số này làm sai khoảng cách
+  center_ratio: 0.5        # vị trí ngang nơi con đường thẳng chụm lại (điểm tụ)
+  horizon_ratio: 0.58      # vị trí đường chân trời theo chiều cao ảnh
+  hood_ratio: 0.93         # phía dưới mức này là nắp capo, bỏ qua
+
+vehicles:
+  model: models/yolo11n_openvino_model   # tạo bằng tools/export_openvino.py
+  fallback: yolo11n.pt                   # dùng khi chưa export
+  imgsz: 640
+  conf: 0.35
+
+signs:
+  model: models/signs_best.pt   # model biển báo bạn train; chưa có file thì TSR tự tắt
+  imgsz: 960
+  conf: 0.5
+  every_n_frames: 3
+  confirm_hits: 3          # số lần thấy cùng một biển để công nhận
+  window: 6                # ... trong số lần chạy gần nhất
+  hold_seconds: 60         # giữ giới hạn bao lâu sau lần thấy cuối
+
+fcw:
+  ttc_warning: 2.7         # giây
+  ttc_danger: 1.5
+  window_seconds: 0.8      # cửa sổ đo tốc độ phóng to của khung bao
+  min_height_ratio: 0.05   # vật quá nhỏ thì đo TTC không tin cậy
+  confirm_frames: 3
+  ego_width: 1.8           # bề rộng xe mình (m); tăng lên thì nhạy hơn với xe đi sát bên
+
+ldw:
+  vehicle_width_ratio: 0.5 # bề rộng xe / bề rộng làn (~1.8 m / 3.5 m)
+  min_speed: 30            # km/h, dưới mức này không cảnh báo
+  confirm_frames: 4
+
+vehicle:
+  start_speed: 50          # km/h, tốc độ giả lập
+  set_speed: 70            # tốc độ đặt cho ACC
+  time_gap: 1.8            # giây, khoảng cách giữ với xe trước
+  overspeed_tolerance: 3   # km/h

@@ -1,0 +1,10 @@
+ultralytics
+openvino
+lap
+pyyaml
+pillow
+pytest
+mss
+pygame-ce
+panda3d
+panda3d-gltf
